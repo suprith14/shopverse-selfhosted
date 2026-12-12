@@ -1,2 +1,8 @@
 # Root only: the tool that starts every app (each app has its own .gitignore)
 node_modules
+
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
