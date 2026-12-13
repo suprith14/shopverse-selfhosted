@@ -75,6 +75,14 @@ services:
       - "4100"
     networks:
       - shopverse-network
+  landing:
+    image: nginx:alpine
+    container_name: shopverse-landing
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    volumes:
+      - ./landing-page:/usr/share/nginx/html:ro
   postgres:
     image: postgres:16
     container_name: shopverse-postgres
