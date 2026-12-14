@@ -4,12 +4,14 @@
 # The backend API tests get their own throwaway PostgreSQL (a service container that lives only
 # for this job), so CI never touches a Neon database and needs no secrets.
 
-name: CI
+name: Shopverse CI
 
 on:
   push:
     branches: [main]
   pull_request:
+    branches:
+      - main
 
 # A newer push to the same branch cancels the run still going for the older one
 concurrency:
