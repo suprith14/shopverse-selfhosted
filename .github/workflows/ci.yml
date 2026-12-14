@@ -99,3 +99,22 @@ jobs:
           cache-dependency-path: cms/package-lock.json
       - run: npm ci
       - run: npm run build # prisma generate: proves the schema is valid
+  runner-test:
+    name: Test Raspberry Pi Runner
+    runs-on: [self-hosted, Linux, ARM64]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    steps:
+      - name: Check Raspberry Pi
+        run: |
+          echo "Hostname:"
+          hostname
+
+          echo "Linux user:"
+          whoami
+
+          echo "Docker version:"
+          docker --version
+
+          echo "Running containers:"
+          docker ps
+
