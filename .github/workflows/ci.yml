@@ -118,3 +118,25 @@ jobs:
           echo "Running containers:"
           docker ps
 
+  deploy:
+    name: Deploy Shopverse to Raspberry Pi
+    needs: [backend, frontend, admin, cms, runner-test]
+    runs-on: [self-hosted, Linux, ARM64]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Deploy Shopverse
+        run: |
+          cd /home/suprith/shopverse
+
+          echo "Updating source code..."
+          git pull --ff-only origin main
+
+          echo "Building application images..."
+          docker compose build frontend admin backend cms
+
+          echo "Updating application containers..."
+          docker compose up -d --no-deps frontend admin backend cms
+
+          echo "Checking deployment..."
+          docker compose ps
